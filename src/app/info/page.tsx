@@ -8,7 +8,7 @@ const venueMapUrl = `https://www.google.com/maps/search/?api=1&query=${venueQuer
 export const metadata = {
   title: 'Information | Funkcamp 2027',
   description:
-    'Plan your Funkcamp 2027 trip: dates, schedule, SKH venue and map, airport transfers and getting around Stockholm.',
+    'Plan your Funkcamp 2027 trip: the full camp costs €250 for classes only. Find dates, schedule, SKH venue and travel information.',
 };
 
 export default function Info() {
@@ -97,6 +97,19 @@ export default function Info() {
 
         <article className={styles.card}>
           <span>03</span>
+          <h2>Price</h2>
+          <p>
+            <strong>€250 for the full camp, 26–29 March 2027.</strong>
+          </p>
+          <p>
+            The fee includes classes only. Meals, accommodation, travel and all
+            other expenses are not included. You are responsible for booking and
+            paying for these yourself.
+          </p>
+        </article>
+
+        <article className={styles.card}>
+          <span>04</span>
           <h2>Friday kick-off</h2>
           <p>
             On Friday 26 March, we&apos;ll kick things off with a lil&apos; sum
@@ -110,7 +123,7 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>04</span>
+          <span>05</span>
           <h2>Flying in</h2>
           <p>
             <strong>Stockholm Arlanda Airport (ARN)</strong> is the nearest major
@@ -127,7 +140,7 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>05</span>
+          <span>06</span>
           <h2>Around Stockholm</h2>
           <p>
             Use <strong>SL</strong> for the metro (tunnelbana), commuter trains
@@ -154,7 +167,7 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>06</span>
+          <span>07</span>
           <h2>Coming by train</h2>
           <p>
             Travelling from another city in Sweden? Check{' '}
@@ -171,7 +184,7 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>07</span>
+          <span>08</span>
           <h2>Teachers</h2>
           <ul>
             {teacherData.map((teacher) => (
@@ -183,7 +196,7 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>08</span>
+          <span>09</span>
           <h2>Community</h2>
           <p>
             Funkcamp is built around locking, culture, history, connection and
@@ -192,11 +205,10 @@ export default function Info() {
         </article>
 
         <article className={styles.card}>
-          <span>09</span>
+          <span>10</span>
           <h2>Questions &amp; waiting list</h2>
           <p>
-            Have questions about the camp? Send us a message through the{' '}
-            <Link href="/registration">contact form</Link> or email{' '}
+            Have questions about the camp? Email us at{' '}
             <a href="mailto:funkcampswe@gmail.com">funkcampswe@gmail.com</a>.
           </p>
           <p>

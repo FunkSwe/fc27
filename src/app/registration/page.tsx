@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { teacherData } from '@/data/teachers';
-import ContactForm from './ContactForm';
+import ContactDetails from './ContactDetails';
 import styles from './registration.module.scss';
 
 export const metadata = {
@@ -16,8 +16,8 @@ export default function ContactPage() {
         <p className={styles.kicker}>Funkcamp 2027 · Stockholm, Sweden</p>
         <h1>Contact Funkcamp</h1>
         <p>
-          Interested in participating? Join the waiting list. Have a question
-          about the camp? Send us a message below or email us directly.
+          Have a question about the camp or want to join the waiting list?
+          Contact us by email using the address below.
         </p>
       </section>
 
@@ -77,7 +77,7 @@ export default function ContactPage() {
           <p>More camp details will be shared as the event approaches.</p>
         </div>
 
-        <ContactForm />
+        <ContactDetails />
       </section>
     </main>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import styles from './FunkCampMenu.module.scss';
@@ -54,10 +54,20 @@ export default function FunkCampMenu() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuOverlayRef = useRef<HTMLDivElement>(null);
+
+  const closeMenu = useCallback(() => {
+    if (menuOverlayRef.current?.contains(document.activeElement)) {
+      menuButtonRef.current?.focus({ preventScroll: true });
+    }
+
+    setIsMenuOpen(false);
+  }, []);
 
   useEffect(() => {
-    setIsMenuOpen(false);
-  }, [pathname]);
+    closeMenu();
+  }, [pathname, closeMenu]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,11 +91,11 @@ export default function FunkCampMenu() {
   }, [isMenuOpen]);
 
   const toggleMenu = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
+    if (isMenuOpen) {
+      closeMenu();
+    } else {
+      setIsMenuOpen(true);
+    }
   };
 
   const handleLogoNavigate = (event: { preventDefault: () => void }) => {
@@ -135,6 +145,7 @@ export default function FunkCampMenu() {
 
         <div className={styles.headerActions}>
           <button
+            ref={menuButtonRef}
             type="button"
             className={styles.menuOpen}
             onClick={toggleMenu}
@@ -148,11 +159,16 @@ export default function FunkCampMenu() {
       </div>
 
       <div
+        ref={menuOverlayRef}
         id="funkcamp-menu-overlay"
         className={`${styles.menuOverlay} ${
           isMenuOpen ? styles.menuOverlayOpen : ''
         }`}
         aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') closeMenu();
+        }}
       >
         <div className={styles.menuOverlayBar}>
           <div className={styles.menuLogo}>
