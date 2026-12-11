@@ -41,8 +41,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${archivoBlack.variable}`}
     >
       <body>
-        <FunkCampMenu />
-        <PageLoader />
+        <div data-site-chrome>
+          <FunkCampMenu />
+          <PageLoader />
+        </div>
         {children}
       </body>
     </html>

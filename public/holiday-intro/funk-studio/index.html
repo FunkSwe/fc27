@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise locking and build combinations at The Funkstudio.">
+  <meta name="theme-color" content="#eee8da">
+  <title>The Funkstudio</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <div class="locking-lab" data-locking-studio data-story-embed>
+    <main>
+      <div class="lab-layout">
+        <section class="stage" aria-label="The Funkstudio">
+          <div class="stage-art studio-art">
+            <div class="studio-set" aria-hidden="true">
+              <div class="studio-mirror">
+                <div class="mirror-glow"></div>
+                <canvas width="480" height="420" class="studio-reflection" data-reflection></canvas>
+              </div>
+              <div class="studio-window"></div>
+              <div class="ceiling-lights"></div>
+            </div>
+            <svg class="room-floor" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0H1200V250H0Z" fill="currentColor" opacity=".045"/>
+              <g fill="none" stroke="currentColor" opacity=".2"><path d="M0 1H1200M0 32H1200M0 79H1200M0 148H1200M0 247H1200M600 0V250M460 0L260 250M740 0L940 250M320 0L0 210M880 0L1200 210M180 0L0 80M1020 0L1200 80"/></g>
+            </svg>
+            <div class="speaker" data-speaker aria-hidden="true"><span></span><i></i><b></b></div>
+            <div class="record-player" aria-hidden="true"><i class="record-disc"></i><b></b></div>
+            <div class="dancer-shadow" aria-hidden="true"></div>
+            <canvas width="480" height="420" class="studio-dancer" data-dancer role="img" aria-label="Locking dancer in a red jacket at The Funkstudio"></canvas>
+          </div>
+          <div class="stage-progress" aria-hidden="true"><div data-progress></div></div>
+          <div class="stage-footer">
+            <div class="playback-state">
+              <p data-current role="status">Loading moves…</p>
+              <p data-queue hidden></p>
+              <p data-music-error role="status" hidden></p>
+            </div>
+            <div class="stage-actions">
+              <button type="button" class="stage-button music-button" data-music-toggle aria-pressed="false" disabled>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path class="music-play-icon" d="M4 2.5 13 8l-9 5.5Z"/>
+                  <path class="music-pause-icon" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+                </svg>
+                Music
+              </button>
+              <button type="button" class="stage-button" data-stop disabled>Stop</button>
+            </div>
+            <audio data-music src="./assets/payback-dboy-remix.mp3" preload="none" hidden></audio>
+          </div>
+        </section>
+
+        <aside class="control-deck" aria-label="Practice controls">
+          <section aria-labelledby="moves-title">
+            <h2 id="moves-title">One beat</h2>
+            <div class="move-grid">
+              <button type="button" data-move="up-lock" aria-keyshortcuts="1" disabled><span>Up-lock</span><kbd aria-hidden="true">1</kbd></button>
+              <button type="button" data-move="lock" aria-keyshortcuts="2" disabled><span>Lock</span><kbd aria-hidden="true">2</kbd></button>
+              <button type="button" data-move="point" aria-keyshortcuts="3" disabled><span>Point</span><kbd aria-hidden="true">3</kbd></button>
+              <button type="button" data-move="pace" aria-keyshortcuts="4" disabled><span>Pace</span><kbd aria-hidden="true">4</kbd></button>
+              <button type="button" data-move="wrist-twirl" aria-keyshortcuts="5" disabled><span>Wrist Twirl</span><kbd aria-hidden="true">5</kbd></button>
+            </div>
+          </section>
+
+          <section aria-labelledby="sequences-title">
+            <h2 id="sequences-title">Sequences</h2>
+            <div class="move-grid">
+              <button type="button" data-move="wrist-twirl-to-point" aria-keyshortcuts="Q" disabled><span>Twirl → Point</span><kbd aria-hidden="true">Q</kbd></button>
+              <button type="button" data-move="up-lock-to-lock" aria-keyshortcuts="W" disabled><span>Up-lock → Lock</span><kbd aria-hidden="true">W</kbd></button>
+              <button type="button" data-move="keeping-time" aria-keyshortcuts="E" disabled><span>Keeping Time</span><kbd aria-hidden="true">E</kbd></button>
+              <button type="button" data-move="five" aria-keyshortcuts="R" disabled><span>Five</span><kbd aria-hidden="true">R</kbd></button>
+              <button type="button" data-move="scoo-bot" aria-keyshortcuts="T" disabled><span>Scoo-Bot</span><kbd aria-hidden="true">T</kbd></button>
+              <button type="button" data-move="scoo-b-doo" aria-keyshortcuts="Y" disabled><span>Scoo-b-doo</span><kbd aria-hidden="true">Y</kbd></button>
+              <button type="button" data-move="jazz-split" aria-keyshortcuts="U" disabled><span>Jazz Split</span><kbd aria-hidden="true">U</kbd></button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

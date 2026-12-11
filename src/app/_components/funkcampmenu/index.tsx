@@ -220,6 +220,13 @@ export default function FunkCampMenu() {
                 </Link>
               </div>
             ))}
+            <Link
+              href="/xmas-intro"
+              className={styles.introLink}
+              onClick={closeMenu}
+            >
+              Check x-mas intro <span aria-hidden="true">↗</span>
+            </Link>
           </nav>
 
           <div className={styles.menuInfo}>
