@@ -350,6 +350,39 @@
   bottom: calc(3% + 10% * var(--walk-progress));
 }
 .platform-walk .film-copy { bottom: max(18vh, 108px); }
+
+@media (min-width: 761px) {
+  :is(.hallway-walk, .platform-walk, .studio-approach) {
+    container-type: size;
+    --walk-size: min(68cqh, 80cqw);
+    --walk-edge: calc(.34 * var(--walk-size) + 12px);
+  }
+  .journey-shot .approach-walk {
+    width: var(--walk-size);
+    transform: translateX(-50%) scale(calc(1 - .16 * var(--walk-progress)));
+  }
+  .hallway-walk { --walk-size: min(76cqh, 84cqw); }
+  .hallway-walk .approach-walk {
+    left: calc(34% + 40% * var(--walk-progress));
+    transform: translateX(-50%) scale(calc(.99 - .08 * var(--walk-progress)));
+  }
+  .platform-walk { --walk-size: min(64cqh, 76cqw); }
+  .platform-walk .approach-walk {
+    left: calc(var(--walk-edge) + (64% - var(--walk-edge)) * var(--walk-progress));
+  }
+  .platform-walk .film-copy {
+    top: max(110px, 13cqh);
+    bottom: auto;
+  }
+  .platform-walk .film-copy h2 {
+    font-size: clamp(2.2rem, min(6.7vw, 10cqh), 6.4rem);
+  }
+  .studio-approach { --walk-size: min(70cqh, 80cqw); }
+  .studio-approach .approach-walk {
+    left: calc(var(--walk-edge) + (57% - var(--walk-edge)) * var(--walk-progress));
+  }
+}
+
 .split-thought {
   position: absolute;
   z-index: 2;
